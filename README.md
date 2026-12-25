@@ -28,3 +28,17 @@ Stop it with:
 ```bash
 docker compose -f docker-compose.base44.yml down
 ```
+
+## Deploy
+
+The app is static, so any static host works — it just has to serve the `public/`
+folder as the site root.
+
+- **GitHub Pages** (configured here): `.github/workflows/pages.yml` publishes
+  `public/` to Pages on every push to `main`. The workflow enables Pages the
+  first time it runs; if the repository blocks that, turn Pages on once under
+  Settings → Pages → Source: GitHub Actions, then re-run the workflow. The site
+  is served under `/<repository-name>/`, which is why asset paths in
+  `public/index.html` stay relative.
+- **Any web server / container**: serve `public/` with nginx — `docker/nginx.conf`
+  is the ready configuration (`listen 3000`, no caching).
