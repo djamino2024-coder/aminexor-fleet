@@ -1,0 +1,24 @@
+# Development setup for the AMINO GROUP web app.
+#
+# The app is a single self-contained static page (public/index.html) with no
+# build step, so the source folder is bind-mounted into nginx and served as-is:
+# editing public/index.html shows up on the next reload of the preview.
+services:
+  web:
+    image: nginx:alpine
+    restart: on-failure
+    labels:
+      base44.project: "AMINO GROUP"
+      base44.kind: "web"
+      base44.port: "3000"
+    ports:
+      - "3000:3000"
+    volumes:
+      - "${BASE44_PROJECT_ROOT:-.}/public:/usr/share/nginx/html:ro"
+      - "${BASE44_PROJECT_ROOT:-.}/docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:3000/ || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
